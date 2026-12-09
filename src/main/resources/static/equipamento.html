@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="description"
+      content="Histórico operacional da estação Linhares: leituras, ocorrências e acompanhamento dos equipamentos."
+    />
+    <meta
+      name="theme-color"
+      content="#162983"
+    />
+    <title>Higra · Estação Linhares</title>
+    <link
+      rel="stylesheet"
+      href="/style.css"
+    />
+    <script
+      src="/app.mjs"
+      type="module"
+    ></script>
+  </head>
+  <body>
+    <aside
+      class="sidebar"
+      aria-label="Navegação"
+    >
+      <a
+        href="/#inicio"
+        class="brand"
+        aria-label="Higra — início"
+        ><svg
+          viewBox="0 0 32 32"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 10c5-5 8 5 13 0s8 5 13 0M3 17c5-5 8 5 13 0s8 5 13 0M3 24c5-5 8 5 13 0s8 5 13 0"
+          /></svg
+        ><span>HIGRA<small>MONITORAMENTO</small></span></a
+      >
+      <div class="workspace-label">UNIDADE</div>
+      <div class="station">
+        <span class="station-icon">L</span>
+        <div><strong>Higra Project</strong><small>Histórico operacional</small></div>
+      </div>
+      <nav>
+        <a
+          href="#inicio"
+          class="nav-link active"
+          aria-label="Visão geral"
+          title="Visão geral"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <rect
+              x="3"
+              y="3"
+              width="7"
+              height="7"
+              rx="1.5"
+            />
+            <rect
+              x="14"
+              y="3"
+              width="7"
+              height="7"
+              rx="1.5"
+            />
+            <rect
+              x="3"
+              y="14"
+              width="7"
+              height="7"
+              rx="1.5"
+            />
+            <rect
+              x="14"
+              y="14"
+              width="7"
+              height="7"
+              rx="1.5"
+            /></svg
+          ><span class="nav-label">Visão geral</span></a
+        >
+        <a
+          href="#cenarios"
+          class="nav-link"
+          aria-label="Ocorrências"
+          title="Ocorrências"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="m3 17 5-7 5 4 8-11M3 21h18" /></svg
+          ><span class="nav-label">Ocorrências</span><span class="nav-count">8</span></a
+        >
+        <a
+          href="#resultados"
+          class="nav-link"
+          aria-label="Análise de avisos"
+          title="Análise de avisos"
+          ><svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" /></svg
+          ><span class="nav-label">Análise de avisos</span></a
+        >
+        <button
+          class="nav-link"
+          data-open-method
+          aria-label="Sobre a análise"
+          title="Sobre a análise"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+            />
+            <path d="M12 11v6M12 7v1" /></svg
+          ><span class="nav-label">Sobre a análise</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="sidebar-caption">BASE DE DADOS</span>
+        <strong>Junho de 2026</strong>
+        <p>1 equipamento<br />Leituras a cada minuto</p>
+        <span class="local-tag"><span></span>Histórico com sinais simulados</span>
+      </div>
+    </aside>
+    <div
+      class="main-shell"
+      id="inicio"
+    >
+      <header class="topbar">
+        <a
+          class="mobile-brand"
+          href="#inicio"
+          aria-label="Higra — início"
+          >HIGRA</a
+        >
+        <div class="breadcrumb">
+          <a href="/#bombas">Equipamentos</a><span class="breadcrumb-divider">/</span
+          ><strong id="equipmentBreadcrumb">Histórico</strong>
+        </div>
+        <div class="topbar-actions">
+          <button
+            id="reportButton"
+            class="button report-primary"
+            disabled
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" />
+            </svg>
+            Relatório
+          </button>
+          <span class="history-badge"
+            ><svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="8"
+              />
+              <path d="M12 7v5l3 2" /></svg
+            >Modo histórico</span
+          >
+          <button
+            id="exportButton"
+            class="button button-secondary"
+            disabled
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" /></svg
+            >Exportar recorte
+          </button>
+        </div>
+      </header>
+      <main>
+        <section
+          class="equipment-context"
+          aria-label="Equipamento selecionado"
+        >
+          <a
+            class="button button-secondary"
+            href="/#bombas"
+            >Voltar aos equipamentos</a
+          >
+          <img
+            id="equipmentImage"
+            alt=""
+            width="104"
+            height="76"
+          />
+          <label
+            >Trocar equipamento
+            <select
+              id="equipmentSelect"
+              disabled
+              aria-label="Trocar equipamento"
+            ></select
+          ></label>
+        </section>
+        <p
+          class="history-context"
+          id="historyContext"
+          role="note"
+        ></p>
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">HISTÓRICO OPERACIONAL</p>
+            <h1 id="equipmentTitle">Equipamento</h1>
+            <p><span id="equipmentDescription">Carregando o equipamento…</span></p>
+            <a id="maintenanceLink" hidden>Histórico de manutenção</a>
+          </div>
+          <div class="period">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="16"
+                rx="2"
+              />
+              <path d="M7 3v4M17 3v4M3 11h18" />
+            </svg>
+            <div>
+              <span>PERÍODO ANALISADO</span><strong>01 a 30 de junho, 2026</strong>
+            </div>
+          </div>
+        </section>
+        <div
+          id="loading"
+          class="loading"
+          role="status"
+        >
+          <span class="spinner"></span>
+          <div>
+            <strong>Lendo o histórico da estação</strong>
+            <p>Preparando as leituras e calculando as regras.</p>
+          </div>
+        </div>
+        <div
+          id="error"
+          class="error-banner"
+          role="alert"
+          hidden
+        ></div>
+        <div
+          id="dashboard"
+          hidden
+        >
+          <section
+            class="kpi-grid"
+            aria-label="Resumo da análise"
+          >
+            <article class="kpi">
+              <div class="kpi-label">Leituras disponíveis</div>
+              <strong id="recordCount">—</strong>
+              <small id="coverage">—</small>
+            </article>
+            <article class="kpi">
+              <div class="kpi-label">Cenários de falha</div>
+              <strong>4<span class="kpi-suffix">eventos</span></strong>
+              <small>Marcados na base de referência</small>
+            </article>
+            <article class="kpi kpi-highlight">
+              <div class="kpi-label">Avisos antes do alarme</div>
+              <strong id="earlyCount">—</strong>
+              <small>Avaliação na mesma amostra</small>
+            </article>
+            <article class="kpi">
+              <div class="kpi-label">Intervalo sem dados</div>
+              <strong>48<span class="kpi-suffix">min</span></strong>
+              <small>23 de junho · 10:00 às 10:47</small>
+            </article>
+          </section>
+          <section
+            class="monitor-grid"
+            aria-label="Reprodução das leituras"
+          >
+            <div class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">LEITURAS DO EQUIPAMENTO</p>
+                  <h2 id="chartTitle">Temperaturas do equipamento</h2>
+                </div>
+                <label class="compact-select">
+                  <span class="sr-only">Indicador do gráfico</span>
+                  <select
+                    id="metricSelect"
+                    aria-label="Indicador do gráfico"
+                  >
+                    <option value="temperature">Temperaturas</option>
+                    <option value="flow">Vazão e referência</option>
+                    <option value="vibration">Vibração</option>
+                    <option value="electrical">Estator por fase</option>
+                    <option value="current">Corrente por fase</option>
+                    <option value="pressure">Pressão de recalque</option>
+                    <option value="power">Potência ativa</option>
+                  </select>
+                </label>
+              </div>
+              <div class="chart-subheading">
+                <div
+                  id="legend"
+                  class="legend"
+                ></div>
+                <div
+                  class="range-tabs"
+                  aria-label="Janela do gráfico"
+                >
+                  <button data-window="60">1h</button>
+                  <button data-window="360">6h</button>
+                  <button
+                    data-window="1440"
+                    class="selected"
+                  >
+                    24h
+                  </button>
+                  <button data-window="4320">72h</button>
+                </div>
+              </div>
+              <div
+                id="plot"
+                class="plot"
+              >
+                <svg
+                  id="chart"
+                  role="img"
+                  aria-label="Histórico de leituras"
+                ></svg>
+                <div
+                  id="tooltip"
+                  class="tooltip"
+                  hidden
+                ></div>
+                <div
+                  id="gapNotice"
+                  class="gap-notice"
+                  hidden
+                >
+                  Sem medição neste intervalo
+                </div>
+              </div>
+              <div class="chart-caption">
+                <span><i class="line-key calculated"></i>Aviso calculado</span
+                ><span><i class="line-key recorded"></i>Alarme do arquivo</span
+                ><span class="caption-right">Passe sobre o gráfico para consultar</span>
+              </div>
+              <div class="playback">
+                <div class="playback-top">
+                  <div class="player-controls">
+                    <button
+                      id="playButton"
+                      class="play-button"
+                      aria-label="Reproduzir histórico"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="m9 5 10 7-10 7z" />
+                      </svg>
+                    </button>
+                    <button
+                      id="previousButton"
+                      class="step-button"
+                      aria-label="Voltar uma leitura"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      id="nextButton"
+                      class="step-button"
+                      aria-label="Avançar uma leitura"
+                    >
+                      ›
+                    </button>
+                    <div>
+                      <span class="player-label">INSTANTE SELECIONADO</span
+                      ><strong id="cursorLabel">—</strong>
+                    </div>
+                  </div>
+                  <label class="speed-control">
+                    Velocidade
+                    <select id="speedSelect">
+                      <option value="1">1 min/s</option>
+                      <option
+                        value="15"
+                        selected
+                      >
+                        15 min/s
+                      </option>
+                      <option value="60">1 h/s</option>
+                    </select>
+                  </label>
+                </div>
+                <label
+                  class="sr-only"
+                  for="timeline"
+                  >Instante do histórico</label
+                >
+                <input
+                  id="timeline"
+                  type="range"
+                  min="0"
+                  max="43199"
+                  value="0"
+                  step="1"
+                />
+                <div class="timeline-labels">
+                  <span id="timelineStart">—</span
+                  ><span id="timelineContext">Reprodução dos horários da fonte</span
+                  ><span id="timelineEnd">—</span>
+                </div>
+              </div>
+            </div>
+            <aside class="panel equipment-panel">
+              <div class="equipment-heading">
+                <div class="pump-symbol">
+                  <svg
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M6 35h36M12 35V18h10v17M22 23h11a7 7 0 0 1 0 14M33 23V12h7v7M7 18h20M15 12h5M17.5 12v6"
+                    />
+                    <circle
+                      cx="32"
+                      cy="30"
+                      r="5"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="section-kicker">EQUIPAMENTO</p>
+                  <h2 id="equipmentName">Equipamento</h2>
+                  <small id="equipmentId"></small>
+                </div>
+                <span
+                  id="operatingState"
+                  class="operating-chip"
+                  >—</span
+                >
+              </div>
+              <div
+                id="statusBox"
+                class="status-box"
+              >
+                <div class="status-top">
+                  <span class="status-dot"></span><span id="statusTitle">—</span>
+                </div>
+                <p id="statusDescription">—</p>
+              </div>
+              <div
+                class="sensor-grid"
+                id="sensorGrid"
+              ></div>
+              <div class="recorded-alarm">
+                <span>Alarme no arquivo</span><strong id="recordedAlarm">—</strong>
+              </div>
+              <div class="reading-note">
+                <span id="lastReading">—</span
+                ><small>Pressão em mca, conforme a fonte.</small>
+              </div>
+            </aside>
+          </section>
+          <section
+            class="scenario-section"
+            id="cenarios"
+          >
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">JUNHO DE 2026</p>
+                <h2>Ocorrências do período</h2>
+                <p class="section-description">
+                  Selecione um cenário para consultar as leituras.
+                </p>
+              </div>
+              <button
+                class="text-button"
+                id="monthButton"
+              >
+                Navegar pelo mês <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div
+              id="scenarioGrid"
+              class="scenario-grid"
+            ></div>
+            <div class="quality-row">
+              <span class="quality-label">Qualidade dos dados</span>
+              <div id="qualityScenarios"></div>
+            </div>
+          </section>
+          <section
+            class="panel results-panel"
+            id="resultados"
+          >
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">ANÁLISE DO PERÍODO</p>
+                <h2>Comparação com os alarmes</h2>
+              </div>
+              <span class="sample-badge">Ajuste e avaliação na mesma amostra</span>
+            </div>
+            <p class="results-intro">
+              Primeiro aviso calculado em cada cenário e horário do alarme registrado na
+              base.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Evento</th>
+                    <th scope="col">Aviso calculado</th>
+                    <th scope="col">Alarme no arquivo</th>
+                    <th scope="col">Antecedência</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+              </table>
+            </div>
+            <div class="results-footer">
+              <span id="outsideCount">—</span>
+              <button
+                class="text-button"
+                data-open-method
+              >
+                Sobre as regras e os resultados <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+          <footer>
+            <span><strong>HIGRA</strong> · Monitoramento de equipamentos</span
+            ><span
+              >Base de demonstração: perfil real com sinais e cenários simulados.</span
+            >
+          </footer>
+        </div>
+      </main>
+    </div>
+    <dialog
+      id="reportDialog"
+      aria-labelledby="reportTitle"
+    >
+      <div class="dialog-heading report-controls">
+        <div>
+          <p class="section-kicker">ESTAÇÃO LINHARES</p>
+          <h2 id="reportTitle">Relatório da Bomba 01</h2>
+        </div>
+        <form method="dialog">
+          <button
+            class="close-button"
+            aria-label="Fechar relatório"
+          >
+            ×
+          </button>
+        </form>
+      </div>
+      <form
+        id="reportForm"
+        class="report-controls"
+      >
+        <div class="report-filters">
+          <label>
+            Período
+            <select id="reportPeriod">
+              <option value="chart">Janela do gráfico</option>
+              <option value="day">Dia selecionado</option>
+              <option value="month">Mês inteiro</option>
+              <option value="custom">Datas personalizadas</option>
+            </select>
+          </label>
+          <div
+            class="report-dates"
+            id="reportDates"
+            hidden
+          >
+            <label
+              >De
+              <input
+                type="date"
+                id="reportStart"
+                disabled
+            /></label>
+            <label
+              >Até
+              <input
+                type="date"
+                id="reportEnd"
+                disabled
+            /></label>
+          </div>
+        </div>
+        <fieldset class="report-options">
+          <legend>Incluir no relatório</legend>
+          <label
+            ><input
+              type="checkbox"
+              name="sections"
+              value="metrics"
+              checked
+            />
+            Indicadores</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="sections"
+              value="trend"
+              checked
+            />
+            Gráfico</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="sections"
+              value="events"
+              checked
+            />
+            Ocorrências</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="sections"
+              value="quality"
+              checked
+            />
+            Qualidade dos dados</label
+          >
+        </fieldset>
+        <div class="report-actions">
+          <label id="reportMetricField">
+            Indicador do gráfico
+            <select id="reportMetric">
+              <option value="flowM3h">Vazão</option>
+              <option value="pressureMca">Pressão</option>
+              <option value="vibrationMmS">Vibração</option>
+              <option value="radialTempC">Temperatura radial</option>
+            </select>
+          </label>
+          <div class="report-actions-buttons">
+            <button
+              type="button"
+              id="reportCsv"
+              class="button button-secondary"
+            >
+              Baixar CSV
+            </button>
+            <button
+              type="button"
+              id="reportPrint"
+              class="button report-primary"
+            >
+              Imprimir / salvar PDF
+            </button>
+          </div>
+        </div>
+        <p
+          id="reportError"
+          class="report-error"
+          role="alert"
+          hidden
+        ></p>
+      </form>
+      <article
+        id="reportPreview"
+        aria-label="Prévia do relatório"
+      ></article>
+    </dialog>
+    <dialog
+      id="methodDialog"
+      aria-labelledby="methodTitle"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="section-kicker">SOBRE A ANÁLISE</p>
+          <h2 id="methodTitle">Como os avisos são calculados</h2>
+        </div>
+        <button
+          class="close-button"
+          id="closeMethod"
+          aria-label="Fechar explicação"
+        >
+          ×
+        </button>
+      </div>
+      <div class="dialog-content">
+        <p>
+          As regras abaixo usam as leituras até o instante analisado. A coluna
+          <code>Alarme</code> e as datas dos eventos entram apenas na comparação dos
+          resultados.
+        </p>
+        <div class="method-note">
+          <strong>Referência: 01 a 08 de junho</strong>
+          <p>
+            Medianas em faixas de cinco minutos do dia, com o equipamento em operação.
+            Quando uma faixa não tem dados, usamos a hora correspondente ou a referência
+            geral. Os avisos começam em 09/06, depois de formar essa referência.
+          </p>
+        </div>
+        <div id="rulesList"></div>
+        <h3>Qualidade da leitura</h3>
+        <p>
+          Valores idênticos do estator por 30 minutos sinalizam um possível sensor
+          travado. Um salto isolado fica em observação e só recebe aviso de equipamento
+          se houver persistência. Uma lacuna de mais de dois minutos é apresentada como
+          falta de leitura, sem preencher o intervalo.
+        </p>
+        <h3>Interpretação dos resultados</h3>
+        <p>
+          Este é um teste exploratório: as regras foram ajustadas e avaliadas nesta
+          mesma amostra, com os cenários conhecidos. O resultado não mede desempenho em
+          equipamentos novos. A próxima validação exige outro período, sem usar seus
+          eventos no ajuste.
+        </p>
+        <h3>Origem e unidades</h3>
+        <p id="sourceDescription"></p>
+        <p>
+          Os dados exibidos preservam a pressão em mca. A planilha não informa o fuso
+          dos horários. A demonstração usa 21 campos no JSON, incluindo o minuto
+          relativo, a partir de uma planilha com 39 colunas.
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>
